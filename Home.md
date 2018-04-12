@@ -6,5 +6,12 @@
 > make px4fmu-v3_default`
 ```
 
+## Log 테스트
+ * Log 시작하기 - PX4 Console
+```bash
+> logger on
+```
+
+
 ## 링크
 [[로깅]]
