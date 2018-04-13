@@ -15,5 +15,9 @@
  * gnd_att_control_main -> start -> px4_task_spawn_cmd -> task_main_trampoline -> task_main -> px4_poll
 ## gns_pos_control
  * gnd_pos_control_main -> start -> px4_task_spawn_cmd -> task_main_trampoline -> task_main -> px4_poll 
+
+
+***
+
 ## logger
  * logger_main -> task_spawn -> px4_task_spawn_cmd -> run_trampoline -> run -> 
