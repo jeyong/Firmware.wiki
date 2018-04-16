@@ -10,6 +10,7 @@
  * 환경설정
    * Param 설정
      * SYS_LOGGER : 1
+     * > param set SYS_LOGGER 1
  * Log 모듈 동작 조건
    * arming시 자동으로 Log가 시작
    * 테스트를 위해서는 강제로 log가 시작되도록 해야만 함.
