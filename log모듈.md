@@ -13,4 +13,5 @@
  * sd카드
    * > log/*.txt 파일 생성
    * 내용 : speedchecker_info, 0
- * 
+ * log 파일 -> 빼내기
+   * cvs 파일로 변환 후 확인하기  
