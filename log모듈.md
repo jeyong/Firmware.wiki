@@ -8,3 +8,9 @@
     * buffer가 차면 저장할지
 ## 조장한 log 확인 방법
   * 빠진 것을 쉽게 찾는 방법은?
+
+## 환경설정
+ * sd카드
+   * > log/*.txt 파일 생성
+   * 내용 : speedchecker_info, 0
+ * 
