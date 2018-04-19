@@ -21,3 +21,6 @@
    * ulog_info 로 확인하기
    * cvs 파일로 변환 후 확인하기  
      * > ulog2csv /log/sess00x/log00x.ulog
+
+## log모듈 실행
+ * > logger start -e -t
