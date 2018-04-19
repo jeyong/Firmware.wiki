@@ -12,9 +12,12 @@
 ## 환경설정
  * https://github.com/PX4/pyulog 설치
  * sd카드
-   * > log/*.txt 파일 생성
-   * 내용 : speedchecker_info, 0
+   * > /etc/logging/logger_topics.txt
+      * speedchecker_info, 0
  * log 파일 -> 빼내기
-   * cvs 파일로 변환 후 확인하기  
+   * QGC로도 가능
+   * 위치 : /log/sess00x/log00x.ulog
+   * PC로 다운받기
    * ulog_info 로 확인하기
-   * > ulog2csv
+   * cvs 파일로 변환 후 확인하기  
+     * > ulog2csv /log/sess00x/log00x.ulog
