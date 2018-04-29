@@ -44,5 +44,5 @@ MAVLink 생성기는 2009년 초에 로렌츠 마이어가 LGPL 라이센스로 
  * double - IEEE 754 double precision floating point number
  * uint8_t_mavlink_version - Unsigned 8 bit 필드는 자동으로 현재 MAVLink 버전으로 채움.
 
-## 핸드쉐이크 방식
+## MAVLink version 2 핸드쉐이크 방식
 ![](https://subak.io/wp-content/uploads/2018/04/handshake.png)
