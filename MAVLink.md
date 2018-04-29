@@ -1,9 +1,15 @@
 # MAVlink
-MAVLink는 Micro Air Vehicle Communication Protocol의 약자로 마이크로 비행체용으로 개발된 가볍고 헤더전용 메시지 마샬링 라이브러리입니
-다.
-시리얼 채널로 효율적으로 C 구조체를 패킹하고 이 패킷들을 그라운드 컨트롤 스테이션으로 전송할 수 있습니다.
-MAVLink 생성기는 2009년 초에 로렌츠 마이어가 LGPL 라이센스로 배포하였습니다.
-생성된 결과물은 항상 입력 메시지 스펙과 동일합니다.
+MAVLink는 Micro Air Vehicle Communication Protocol의 약자로 마이크로 비행체용으로 개발된 가볍고 헤더전용 메시지 마샬링 라이브러리이다.
+시리얼 채널로 효율적으로 C 구조체를 패킹하고 이 패킷들을 그라운드 컨트롤 스테이션으로 전송할 수 있다.
+MAVLink 생성기는 2009년 초에 로렌츠 마이어가 LGPL 라이센스로 배포하였다.
+생성된 결과물은 항상 입력 메시지 스펙과 동일하다.
+
+## 버전
+ 현재 최신 버전은 MAVLink version 2이며 다음고 같은 특징을 가지고 있다.
+  * 256이상의 메시지 ID 지원 (현재 24bit)
+  * 패킷 서명(인증)
+  * 기존 메시지 확장 지원
+  * 가변 길이 array 지원
 
 ## 새로운 MAVLink 메시지 생성하기
 
@@ -39,4 +45,4 @@ MAVLink 생성기는 2009년 초에 로렌츠 마이어가 LGPL 라이센스로 
  * uint8_t_mavlink_version - Unsigned 8 bit 필드는 자동으로 현재 MAVLink 버전으로 채움.
 
 ## 핸드쉐이크 방식
-!()[https://subak.io/wp-content/uploads/2018/04/handshake.png]
+![](https://subak.io/wp-content/uploads/2018/04/handshake.png)
