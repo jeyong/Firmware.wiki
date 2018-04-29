@@ -23,3 +23,17 @@ MAVLink 생성기는 2009년 초에 로렌츠 마이어가 LGPL 라이센스로 
 | 5 | 메시지 ID | 0-255 | 메시지의 ID. id는 페이로드의 '의미'로 어떻게 디코딩해야 하는지 방법 정의 |
 | 6 (n+6) | 데이터 | (0-255) bytes | 메시지 id에 따른 메시지 데이터 |
 | (n+7) ~ (n+8) | 체크섬(low, high byte) | ITU X.25/SAE AS-4 hash로 패키 시작 sign을 제외하므로 1..(n+6)가 해당.  |
+
+## 지원 data 타입
+ * char - Characters / strings
+ * uint8_t - Unsigned 8 bit
+ * int8_t - Signed 8 bit
+ * uint16_t - Unsigned 16 bit
+ * int16_t - Signed 16 bit
+ * uint32_t - Unsigned 32 bit
+ * int32_t - Signed 32 bit
+ * uint64_t - Unsigned 64 bit
+ * int64_t - Signed 64 bit
+ * float - IEEE 754 single precision floating point number
+ * double - IEEE 754 double precision floating point number
+ * uint8_t_mavlink_version - Unsigned 8 bit 필드는 자동으로 현재 MAVLink 버전으로 채움.
