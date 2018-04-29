@@ -8,3 +8,7 @@ MAVLink 생성기는 2009년 초에 로렌츠 마이어가 LGPL 라이센스로 
 ## 새로운 MAVLink 메시지 생성하기
 
 ## 내부 프로토콜
+
+
+## 패킷 구성
+[](http://qgroundcontrol.org/_media/mavlink/mavlink-packet.png?w=400&tok=46696c)
