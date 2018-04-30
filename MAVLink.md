@@ -4,16 +4,47 @@ MAVLink는 Micro Air Vehicle Communication Protocol의 약자로 마이크로 �
 MAVLink 생성기는 2009년 초에 로렌츠 마이어가 LGPL 라이센스로 배포하였다.
 생성된 결과물은 항상 입력 메시지 스펙과 동일하다.
 
+
+## 새로운 MAVLink 메시지 생성하기
+
+## 내부 프로토콜
+MAVLink는 리소스와 주파수 제약이 있는 시스템에서 동작하도록 설계된 바이너리 텔레메트리 포로토콜이다. MAVLink는 v1.0과 v2.0 이렇게 2개 버전이 사용되고 있으며 v2.0은 하위호환성을 가지므로 v1.0 패킷을 지원한다.
+텔레메트리 데이터 스트림은 멀티캐스트로 시스템 설정 변경이 가능하며 일대일 연결에서 미션 및 파라미터 전송을 보장하기 위해서 재전송을 지원한다.
+
+### MAVLink1 패킷 포맷
+uint8_t magic;               ///< 프로토콜 마커
+uint8_t len;                 ///< 페이로드 길이
+uint8_t seq;                 ///< 패킷 순서
+uint8_t sysid;               ///< 메시지 전송 시스템/비행체 ID
+uint8_t compid;              ///< 메시지 전송자 컴포넌트 ID
+uint8_t msgid;               ///< 페이로드 메시지 ID
+uint8_t payload[max 255];    ///< 최대 255 페이로드 바이트
+uint16_t checksum;           ///< X.25 CRC
+
+### MAVLink2 패킷 포맷
+
+uint8_t magic;              ///< 프로토콜 마커
+uint8_t len;                ///< 페이로드 길이
+uint8_t incompat_flags;     ///< 해석해야만 하는 플래그
+uint8_t compat_flags;       ///< 무시 가능한 플래그
+uint8_t seq;                ///< 패킷 순서
+uint8_t sysid;              ///< 메시지 전송 시스템/비행체 ID
+uint8_t compid;             ///< 메시지 전송자 컴포넌트 ID
+uint8_t msgid 0:7;          ///< 메시지 ID의 처음 8 bits
+uint8_t msgid 8:15;         ///< 메시지 ID의 중간 8 bits
+uint8_t msgid 16:23;        ///< 메시지 ID의 마지막 8 bits
+uint8_t target_sysid;       ///< 일대일 메시지를 위한 옵션 필드로 페이로드에 사용
+uint8_t target_compid;      ///< 일대일 메시지를 위한 옵션 필드로 페이로드에 사용
+uint8_t payload[max 253];   ///< 최대 253 페이로드 바이트
+uint16_t checksum;          ///< X.25 CRC
+uint8_t signature[13];      ///< 조작 방지를 위한 서명
+
 ## 버전
  현재 최신 버전은 MAVLink version 2이며 다음고 같은 특징을 가지고 있다.
   * 256이상의 메시지 ID 지원 (현재 24bit)
   * 패킷 서명(인증)
   * 기존 메시지 확장 지원
   * 가변 길이 array 지원
-
-## 새로운 MAVLink 메시지 생성하기
-
-## 내부 프로토콜
 
 
 ## 패킷 구성
