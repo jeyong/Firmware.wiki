@@ -12,32 +12,32 @@ MAVLink는 리소스와 주파수 제약이 있는 시스템에서 동작하도�
 텔레메트리 데이터 스트림은 멀티캐스트로 시스템 설정 변경이 가능하며 일대일 연결에서 미션 및 파라미터 전송을 보장하기 위해서 재전송을 지원한다.
 
 ### MAVLink1 패킷 포맷
-  uint8_t magic;               ///< 프로토콜 마커
-  uint8_t len;                 ///< 페이로드 길이
-  uint8_t seq;                 ///< 패킷 순서
-  uint8_t sysid;               ///< 메시지 전송 시스템/비행체 ID
-  uint8_t compid;              ///< 메시지 전송자 컴포넌트 ID
-  uint8_t msgid;               ///< 페이로드 메시지 ID
-  uint8_t payload[max 255];    ///< 최대 255 페이로드 바이트
-  uint16_t checksum;           ///< X.25 CRC
+ * uint8_t magic;               ///< 프로토콜 마커
+ * uint8_t len;                 ///< 페이로드 길이
+ * uint8_t seq;                 ///< 패킷 순서
+ * uint8_t sysid;               ///< 메시지 전송 시스템/비행체 ID
+ * uint8_t compid;              ///< 메시지 전송자 컴포넌트 ID
+ * uint8_t msgid;               ///< 페이로드 메시지 ID
+ * uint8_t payload[max 255];    ///< 최대 255 페이로드 바이트
+ * uint16_t checksum;           ///< X.25 CRC
 
 ### MAVLink2 패킷 포맷
 
-  uint8_t magic;              ///< 프로토콜 마커
-  uint8_t len;                ///< 페이로드 길이
-  uint8_t incompat_flags;     ///< 해석해야만 하는 플래그
-  uint8_t compat_flags;       ///< 무시 가능한 플래그
-  uint8_t seq;                ///< 패킷 순서
-  uint8_t sysid;              ///< 메시지 전송 시스템/비행체 ID
-  uint8_t compid;             ///< 메시지 전송자 컴포넌트 ID
-  uint8_t msgid 0:7;          ///< 메시지 ID의 처음 8 bits
-  uint8_t msgid 8:15;         ///< 메시지 ID의 중간 8 bits
-  uint8_t msgid 16:23;        ///< 메시지 ID의 마지막 8 bits
-  uint8_t target_sysid;       ///< 일대일 메시지를 위한 옵션 필드로 페이로드에 사용
-  uint8_t target_compid;      ///< 일대일 메시지를 위한 옵션 필드로 페이로드에 사용
-  uint8_t payload[max 253];   ///< 최대 253 페이로드 바이트
-  uint16_t checksum;          ///< X.25 CRC
-  uint8_t signature[13];      ///< 조작 방지를 위한 서명
+ * uint8_t magic;              ///< 프로토콜 마커
+ * uint8_t len;                ///< 페이로드 길이
+ * uint8_t incompat_flags;     ///< 해석해야만 하는 플래그
+ * uint8_t compat_flags;       ///< 무시 가능한 플래그
+ * uint8_t seq;                ///< 패킷 순서
+ * uint8_t sysid;              ///< 메시지 전송 시스템/비행체 ID
+ * uint8_t compid;             ///< 메시지 전송자 컴포넌트 ID
+ * uint8_t msgid 0:7;          ///< 메시지 ID의 처음 8 bits
+ * uint8_t msgid 8:15;         ///< 메시지 ID의 중간 8 bits
+ * uint8_t msgid 16:23;        ///< 메시지 ID의 마지막 8 bits
+ * uint8_t target_sysid;       ///< 일대일 메시지를 위한 옵션 필드로 페이로드에 사용
+ * uint8_t target_compid;      ///< 일대일 메시지를 위한 옵션 필드로 페이로드에 사용
+ * uint8_t payload[max 253];   ///< 최대 253 페이로드 바이트
+ * uint16_t checksum;          ///< X.25 CRC
+ * uint8_t signature[13];      ///< 조작 방지를 위한 서명
 
 ## 버전
  현재 최신 버전은 MAVLink version 2이며 다음고 같은 특징을 가지고 있다.
