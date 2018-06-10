@@ -36,3 +36,11 @@ struct message_header_s {
 
 ## Data 섹션
 'A', 'R', 'D', 'L', 'S', 'O', 'I', 'M', 'P'
+
+## 파싱을 위한 요구조건
+ ULog 파서는 반드시 다음 요구사항을 따른다
+  * unknown 메시지는 무시
+  * future/unknown 파일 포맷 버전은 파싱하고 경고를 출력
+  * unknown incompatibility bit set을 포함하는 로그의 경우 파싱되지 않도록
+  * 파서는 메시지 중간에 갑자기 종료되는 로그더라도 정상적으로 처리할 수 있어야 하고 메시지가 제대로 종료되지 않는 경우는 버린다.
+  * appended data의 경우 파서가 Data 섹션이 있다고 예상할 수 있다.
